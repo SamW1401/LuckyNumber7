@@ -20,6 +20,7 @@ public class playerController : MonoBehaviour
 
     private InputAction jumpInput;
     bool jump = false;
+    public bool missingLeg = false;
 
     float currentMoveSpeed = 0f;
     Vector3 moveDirection = Vector3.zero;
@@ -59,11 +60,20 @@ public class playerController : MonoBehaviour
         Vector3 right = transform.TransformDirection(Vector3.right);
 
         float oldY = moveDirection.y;
-        Vector2 newSpeed = new Vector2(moveVector.y * currentMoveSpeed,moveVector.x *currentMoveSpeed);
-        
-        moveDirection = (forward * newSpeed.x) + (right * newSpeed.y);
-        moveDirection.y=(jump && characterController.isGrounded)? jumpForce :oldY;
+        if (missingLeg)
+        {
+            Vector2 newSpeed = new Vector2(moveVector.y * currentMoveSpeed, moveVector.x * currentMoveSpeed)/2;
 
+            moveDirection = (forward * newSpeed.x) + (right * newSpeed.y);
+            moveDirection.y = (jump && characterController.isGrounded) ? jumpForce : oldY;
+        }
+        if (!missingLeg)
+        {
+            Vector2 newSpeed = new Vector2(moveVector.y * currentMoveSpeed, moveVector.x * currentMoveSpeed) ;
+
+            moveDirection = (forward * newSpeed.x) + (right * newSpeed.y);
+            moveDirection.y = (jump && characterController.isGrounded) ? jumpForce : oldY;
+        }
         if (!characterController.isGrounded)
             moveDirection.y -= gravity * Time.deltaTime;
 
@@ -83,5 +93,13 @@ public class playerController : MonoBehaviour
         lookAngle = Mathf.Clamp(lookAngle, -lookAngleLimit , lookAngleLimit);
         m_Camera.transform.localRotation = Quaternion.Euler(lookAngle, 0, 0);
         transform.rotation *= Quaternion.Euler(0, mouseDelta.x * lookSense, 0);
+    }
+    public void chopLeg()
+    {
+        missingLeg = true;
+    }
+    public void giveLeg()
+    {
+        missingLeg = false;
     }
 }
