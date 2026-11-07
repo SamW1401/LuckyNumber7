@@ -28,4 +28,13 @@ public class disabilitys : MonoBehaviour
             playercontroller.giveLeg();
 
     }
+    public void eye() 
+    {
+        leftEyeBlind = true;
+    }
+    public void hand() { }
+    public void leg()
+    {
+        missingLeg = true;
+    }
 }
