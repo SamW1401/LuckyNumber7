@@ -217,7 +217,7 @@ GameObject:
   - component: {fileID: 5038209081410745358}
   - component: {fileID: 2654585108308447139}
   m_Layer: 0
-  m_Name: Player Version 0.1
+  m_Name: Player Version 0.4
   m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -319,6 +319,7 @@ GameObject:
   - component: {fileID: 4065735899653068138}
   - component: {fileID: 4366586937148901616}
   - component: {fileID: 9079889568084873563}
+  - component: {fileID: 5872001291007714423}
   - component: {fileID: 308593987978856553}
   m_Layer: 0
   m_Name: MainCamera
@@ -403,6 +404,20 @@ AudioListener:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5986342759060210551}
   m_Enabled: 1
+--- !u!114 &5872001291007714423
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5986342759060210551}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7c1c766f670187948ad145406921cf4f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InteractorRayCast
+  interactSource: {fileID: 4065735899653068138}
+  interactRange: 5
 --- !u!114 &308593987978856553
 MonoBehaviour:
   m_ObjectHideFlags: 0
