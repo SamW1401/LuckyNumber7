@@ -1,6 +1,8 @@
 using NUnit.Framework;
+using System;
 using System.Collections;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class WheelController : MonoBehaviour
@@ -19,6 +21,10 @@ public class WheelController : MonoBehaviour
     [SerializeField] private List<GameObject> ballList;
     [SerializeField] private GameObject ballInspectorParent;
 
+    [SerializeField] private betCounter bettingDictionary;
+
+    [SerializeField] private int betPayoutModifier;
+
     // Dont think we actually need these cant lie
     [SerializeField] private GameObject pocketListParent;
     [SerializeField] private List<Transform> pocketList;
@@ -26,22 +32,25 @@ public class WheelController : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        maxSpinSpeed = 5;
         AddBallsToList();
+        AddPocketsToList();
         StartTransformSpin();
+        isSpinning = false;
     }
 
     // Update is called once per frame
     void Update()
     {
-        if(isSpinning)
+        if (isSpinning)
         {
-            if(spinSpeed>=0.001f)
+            if (spinSpeed >= 0.001f)
             {
                 wheelSpinner.transform.Rotate(new Vector3(0, spinSpeed, 0));
-                decorativeSpinner.transform.Rotate(new Vector3(0,-spinSpeed,0));    
+                decorativeSpinner.transform.Rotate(new Vector3(0, -spinSpeed, 0));
 
                 // Spin it down faster if it goes below half speed so it doesnt take 9 years to stop
-                if(spinSpeed>=0.45f)
+                if (spinSpeed >= 0.45f)
                 {
                     spinSpeed *= 0.995f;
                 }
@@ -52,8 +61,10 @@ public class WheelController : MonoBehaviour
             }
             else
             {
-                CalculateTotal();
                 spinSpeed = 0;
+                isSpinning = false;
+                StartCoroutine(WaitSec(3));
+
             }
         }
     }
@@ -63,6 +74,7 @@ public class WheelController : MonoBehaviour
         // Only start it if its not currently spinning
         if (!isSpinning)
         {
+            ResetBalls();
             spinSpeed = maxSpinSpeed;
             isSpinning = true;
         }
@@ -82,25 +94,154 @@ public class WheelController : MonoBehaviour
         }
     }
 
+    public void AddPocketsToList()
+    {
+        foreach (Transform newPocket in pocketListParent.GetComponentsInChildren<Transform>())
+        {
+            if(newPocket.name!="Pocket Parent")
+            {
+                pocketList.Add(newPocket);
+            }
+        }
+    }
+
     public void CalculateTotal()
     {
         int totalPayout = 0;
+
         foreach (GameObject ball in ballList)
         {
             BallObject ballData = ball.GetComponent<BallObject>();
 
             // If the ball is currently in a pocket, Just in case they fly out somewhere, which they shouldnt be able to, but you can never be too sure
-            if(ballData.GetCurrentPocket()!=99)
+            if (ballData.GetCurrentPocket() != null)
             {
-                // TODO Check the ball against all bets with an IF
+                // Flip through the dictionary of bets, and check the bet Key ( The number / Group ) to see if it matches the pocket, if it does, then add betPayoutModifier*Value to the total Payout
+                foreach (KeyValuePair<string, int> bet in bettingDictionary.bets)
+                {
+                    // If the Key is a single pocket, it works here
+                    if (bet.Key == ballData.GetCurrentPocket())
+                    {
+                        totalPayout += bet.Value * betPayoutModifier;
+                    }
 
-                // Add the current value of this ball to the total payout when the ball is on a winning pocket
-                totalPayout += ballData.GetCurrentValue();
+                    // Otherwise we need to flick through all the groupings
+                    else
+                    {
+                        int intBallPocketNumber = int.Parse(ballData.GetCurrentPocket());
+
+                        if (bet.Key == "1st 12")
+                        {
+                            // Convert the balls current pocket to an int
+                            if (intBallPocketNumber <= 12)
+                            {
+                                totalPayout += bet.Value * betPayoutModifier;
+                            }
+                        }
+                        if (bet.Key == "2nd 12")
+                        {
+                            if (intBallPocketNumber > 12 && intBallPocketNumber <= 24)
+                            {
+                                totalPayout += bet.Value * betPayoutModifier;
+                            }
+                        }
+                        if (bet.Key == "2nd 12")
+                        {
+                            if (intBallPocketNumber > 24 && intBallPocketNumber <= 36)
+                            {
+                                totalPayout += bet.Value * betPayoutModifier;
+                            }
+                        }
+                        if (bet.Key == "1 to 18")
+                        {
+                            if (intBallPocketNumber >= 1 && intBallPocketNumber <= 18)
+                            {
+                                totalPayout += bet.Value * betPayoutModifier;
+                            }
+                        }
+                        if (bet.Key == "19 to 36")
+                        {
+                            if (intBallPocketNumber >= 19 && intBallPocketNumber <= 36)
+                            {
+                                totalPayout += bet.Value * betPayoutModifier;
+                            }
+                        }
+                        if (bet.Key == "Even")
+                        {
+                            if (intBallPocketNumber % 2 == 0)
+                            {
+                                totalPayout += bet.Value * betPayoutModifier;
+                            }
+                        }
+                        if (bet.Key == "Odd")
+                        {
+                            if (intBallPocketNumber % 2 == 1)
+                            {
+                                totalPayout += bet.Value * betPayoutModifier;
+                            }
+                        }
+
+                        // Colours are a lil more compplex, we need to check through the the pocket list for whatever pocket the ball is in, then compare its colour to the bet
+                        if (bet.Key == "Red")
+                        {
+                            foreach (Transform pocket in pocketList)
+                            {
+                                // If the pocket we are on matches the pocket the ball is on
+                                if (pocket.gameObject.GetComponent<PocketObject>().GetPocketNumber() == ballData.GetCurrentPocket())
+                                {
+                                    // Check if the colour of the pocket matches the bet
+                                    if (pocket.gameObject.GetComponent<PocketObject>().GetColour() == "Red")
+                                    {
+                                        totalPayout += bet.Value * betPayoutModifier;
+                                    }
+                                }
+                            }
+                        }
+
+                        if (bet.Key == "Black")
+                        {
+                            foreach (Transform pocket in pocketList)
+                            {
+                                // If the pocket we are on matches the pocket the ball is on
+                                if (pocket.gameObject.GetComponent<PocketObject>().GetPocketNumber() == ballData.GetCurrentPocket())
+                                {
+                                    // Check if the colour of the pocket matches the bet
+                                    if (pocket.gameObject.GetComponent<PocketObject>().GetColour() == "Black")
+                                    {
+                                        totalPayout += bet.Value * betPayoutModifier;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
             }
         }
 
+
+
+        // !!!!!!!!!!! ETHAN BIT HERE MONEY THINGS AND STUFF !!!!!!!!!!!!!
         // TODO pass total payout out, spin is over, Kaboom
         Debug.Log("Total Payout : " + totalPayout);
+        // !!!!!!!!!!! ETHAN BIT HERE MONEY THINGS AND STUFF !!!!!!!!!!!!!
+
         isSpinning = false;
+    }
+
+
+
+    public void ResetBalls()
+    {
+        foreach (GameObject ball in ballList)
+        {
+            // Put em all back in the centre
+            ball.transform.localPosition = new Vector3(0,0,0);
+        }
+    }
+
+    IEnumerator WaitSec(int timeWait)
+    {
+        yield return new WaitForSeconds(timeWait);
+        CalculateTotal();
     }
 }
