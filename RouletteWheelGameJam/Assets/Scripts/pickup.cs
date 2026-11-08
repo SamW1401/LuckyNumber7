@@ -1,11 +1,14 @@
+
 using UnityEngine;
 using UnityEngine.InputSystem;
+
 public class pickup : MonoBehaviour
 {
     bool holding = false;
 
     [SerializeField] float throwForce = 600f;
     [SerializeField] float maxDistanceToGrab = 3f;
+
     float distance;
 
     tempParent tempParent;
@@ -15,92 +18,100 @@ public class pickup : MonoBehaviour
     InputAction Grab;
     InputAction Throw;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    [SerializeField] Camera playerCamera;
+    [SerializeField] float rayDistance = 3f;
+
     void Start()
     {
         rb = GetComponent<Rigidbody>();
         tempParent = tempParent.Instance;
+
         Grab = InputSystem.actions.FindAction("Pickup");
         Throw = InputSystem.actions.FindAction("Throw");
+
+        if (playerCamera == null)
+            playerCamera = Camera.main;
     }
 
-    // Update is called once per frame
     void Update()
     {
-        
-        
-        if (Grab.WasReleasedThisFrame())
+        if (Grab.WasPressedThisFrame() && !holding)
         {
-            
-            
+            RaycastHit hit;
 
-                onGrabUp(); 
-            
+            if (Physics.Raycast(playerCamera.transform.position,
+                playerCamera.transform.forward,
+                out hit, rayDistance))
+            {
+                if (hit.transform == transform)
+                {
+                    distance = Vector3.Distance(
+                        transform.position,
+                        tempParent.transform.position);
+
+                    if (distance <= maxDistanceToGrab)
+                    {
+                        holding = true;
+                        rb.useGravity = false;
+                        rb.detectCollisions = true;
+
+                        transform.SetParent(tempParent.transform);
+                    }
+                }
+            }
         }
+
+        if (Grab.WasReleasedThisFrame() && holding)
+        {
+            onGrabUp();
+        }
+
         if (holding)
         {
             hold();
         }
     }
 
-    void OnMouseOver()
-    {
-        if(tempParent != null)
-        {
-            if (Grab.WasPressedThisFrame())
-            {
-                distance = Vector3.Distance(this.transform.position, tempParent.transform.position);
-                if (distance <= maxDistanceToGrab)
-                {
-                    holding = true;
-                    rb.useGravity = false;
-                    rb.detectCollisions = true;
-                    this.transform.SetParent(tempParent.transform);
-                }
-            }
-        }
-        else
-        {
-            Debug.Log("noTempParent");
-        }
-            
-
-        
-    }
     void onGrabUp()
     {
         drop();
     }
-    private void OnMouseExit()
-    {
-        drop();
-    }
+
     void hold()
     {
-        distance = Vector3.Distance(this.transform.position, tempParent.transform.position);
+        distance = Vector3.Distance(
+            transform.position,
+            tempParent.transform.position);
+
         rb.linearVelocity = Vector3.zero;
         rb.angularVelocity = Vector3.zero;
-        if (Throw.IsPressed()) 
+
+        if (Throw.IsPressed())
         {
-            rb.AddForce(tempParent.transform.forward* throwForce);
+            transform.SetParent(null);
+            rb.useGravity = true;
+            rb.AddForce(tempParent.transform.forward * throwForce);
             drop();
         }
+
         if (distance >= maxDistanceToGrab)
         {
             drop();
         }
-
     }
+
     void drop()
     {
         if (holding)
         {
             holding = false;
-            objPos = this.transform.position;
-            this.transform.position = objPos;
-            this.transform.SetParent(null);
-            rb.useGravity = true;
 
+            objPos = transform.position;
+            transform.position = objPos;
+
+            transform.SetParent(null);
+            rb.useGravity = true;
         }
     }
 }
+
