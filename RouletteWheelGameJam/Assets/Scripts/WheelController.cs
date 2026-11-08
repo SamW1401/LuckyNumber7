@@ -135,49 +135,49 @@ public class WheelController : MonoBehaviour
                             // Convert the balls current pocket to an int
                             if (intBallPocketNumber <= 12)
                             {
-                                totalPayout += bet.Value * betPayoutModifier;
+                                totalPayout += (bet.Value * betPayoutModifier);
                             }
                         }
                         if (bet.Key == "2nd 12")
                         {
                             if (intBallPocketNumber > 12 && intBallPocketNumber <= 24)
                             {
-                                totalPayout += bet.Value * betPayoutModifier;
+                                totalPayout += (bet.Value * betPayoutModifier);
                             }
                         }
                         if (bet.Key == "2nd 12")
                         {
                             if (intBallPocketNumber > 24 && intBallPocketNumber <= 36)
                             {
-                                totalPayout += bet.Value * betPayoutModifier;
+                                totalPayout += (bet.Value * betPayoutModifier);
                             }
                         }
                         if (bet.Key == "1 to 18")
                         {
                             if (intBallPocketNumber >= 1 && intBallPocketNumber <= 18)
                             {
-                                totalPayout += bet.Value * betPayoutModifier;
+                                totalPayout += (bet.Value * betPayoutModifier);
                             }
                         }
                         if (bet.Key == "19 to 36")
                         {
                             if (intBallPocketNumber >= 19 && intBallPocketNumber <= 36)
                             {
-                                totalPayout += bet.Value * betPayoutModifier;
+                                totalPayout += (bet.Value * betPayoutModifier);
                             }
                         }
                         if (bet.Key == "Even")
                         {
                             if (intBallPocketNumber % 2 == 0)
                             {
-                                totalPayout += bet.Value * betPayoutModifier;
+                                totalPayout += (bet.Value * betPayoutModifier);
                             }
                         }
                         if (bet.Key == "Odd")
                         {
                             if (intBallPocketNumber % 2 == 1)
                             {
-                                totalPayout += bet.Value * betPayoutModifier;
+                                totalPayout += (bet.Value * betPayoutModifier);
                             }
                         }
 
@@ -192,7 +192,7 @@ public class WheelController : MonoBehaviour
                                     // Check if the colour of the pocket matches the bet
                                     if (pocket.gameObject.GetComponent<PocketObject>().GetColour() == "Red")
                                     {
-                                        totalPayout += bet.Value * betPayoutModifier;
+                                        totalPayout += (bet.Value * betPayoutModifier);
                                     }
                                 }
                             }
@@ -208,7 +208,7 @@ public class WheelController : MonoBehaviour
                                     // Check if the colour of the pocket matches the bet
                                     if (pocket.gameObject.GetComponent<PocketObject>().GetColour() == "Black")
                                     {
-                                        totalPayout += bet.Value * betPayoutModifier;
+                                        totalPayout += (bet.Value * betPayoutModifier);
                                     }
                                 }
                             }
