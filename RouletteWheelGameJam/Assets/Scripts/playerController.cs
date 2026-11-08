@@ -102,4 +102,14 @@ public class playerController : MonoBehaviour
     {
         missingLeg = false;
     }
+    public void unlockMouse()
+    {
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
+    }
+    public void lockMouse() 
+    {
+        Cursor.lockState = CursorLockMode.Locked;
+        Cursor.visible = false;
+    }
 }

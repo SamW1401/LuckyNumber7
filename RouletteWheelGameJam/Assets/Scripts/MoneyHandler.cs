@@ -10,7 +10,7 @@ public class MoneyHandler : MonoBehaviour
     public int Money;
     [SerializeField] TMP_Text MoneyCounter;
     [SerializeField] TMP_Text QuotaUI;
-   [SerializeField] int currentSpins;
+    public int currentSpins;
     [SerializeField] int SpinsTillQuota;
     [SerializeField] GameObject DangerChoices;
     [SerializeField] playerController playerController;
