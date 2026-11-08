@@ -9,7 +9,7 @@ public class WheelController : MonoBehaviour
 {
 
     // Plan - Check each ball, each ball will hold the PocketObject of the pocket its currently in, then this script will iterate through the ball list and check if each balls stored pocket number is the same as any of the ones in the bets
-
+    
     [Header("Wheel Components")]
     [SerializeField] private GameObject wheelSpinner;
     [SerializeField] private GameObject decorativeSpinner;
@@ -28,6 +28,8 @@ public class WheelController : MonoBehaviour
     // Dont think we actually need these cant lie
     [SerializeField] private GameObject pocketListParent;
     [SerializeField] private List<Transform> pocketList;
+    [Header("EthanBit")]
+    [SerializeField] private MoneyHandler moneyHandler;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -223,6 +225,7 @@ public class WheelController : MonoBehaviour
         // !!!!!!!!!!! ETHAN BIT HERE MONEY THINGS AND STUFF !!!!!!!!!!!!!
         // TODO pass total payout out, spin is over, Kaboom
         Debug.Log("Total Payout : " + totalPayout);
+        moneyHandler.GiveMoney(totalPayout);
         // !!!!!!!!!!! ETHAN BIT HERE MONEY THINGS AND STUFF !!!!!!!!!!!!!
 
         isSpinning = false;
