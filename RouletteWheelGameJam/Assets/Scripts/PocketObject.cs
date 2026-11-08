@@ -3,7 +3,7 @@ using UnityEngine;
 
 public class PocketObject : MonoBehaviour
 {
-    [SerializeField] private int pocketNumber;
+    [SerializeField] private string pocketNumber;
     [SerializeField] private string pocketColour;
 
     private void OnTriggerStay(Collider other)
@@ -16,7 +16,16 @@ public class PocketObject : MonoBehaviour
 
     private void OnTriggerExit(Collider other)
     {
-        // Cant set pocket number to null, so just set it to 99 instead
-        other.GetComponent<BallObject>().SetCurrentPocket(99);
+        other.GetComponent<BallObject>().SetCurrentPocket(null);
+    }
+
+    public string GetColour()
+    {
+        return pocketColour;
+    }
+
+    public string GetPocketNumber()
+    { 
+        return pocketNumber;
     }
 }

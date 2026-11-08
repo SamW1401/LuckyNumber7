@@ -10,6 +10,7 @@ public class InteractableObj : MonoBehaviour, IInteractable
     private GameObject CurrentButton;
     public GameObject interactButton;
     public UnityEvent ThisWillHappenOnInteract;
+
     bool activeInteract = false;
     public void Interact()
     {

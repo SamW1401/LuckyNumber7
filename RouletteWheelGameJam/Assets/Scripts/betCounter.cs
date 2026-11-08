@@ -11,7 +11,9 @@ public class betCounter : MonoBehaviour
     public MoneyHandler MoneyHandler;
    [SerializeField] int currentMoney;
 
-    Dictionary<string, int> bets = new Dictionary<string, int>();
+    [SerializeField] WheelController wheelController;
+
+    public Dictionary<string, int> bets = new Dictionary<string, int>();
    
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -96,7 +98,7 @@ public class betCounter : MonoBehaviour
     {
 
         MoneyHandler.currentSpins++;
-
+        wheelController.StartTransformSpin();
 
     }
 }

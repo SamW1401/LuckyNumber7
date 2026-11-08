@@ -47,10 +47,13 @@ MonoBehaviour:
   wheelSpinner: {fileID: 5296554837503305820}
   decorativeSpinner: {fileID: 3600905147868587129}
   spinSpeed: 0
-  maxSpinSpeed: 0
+  maxSpinSpeed: 5
   isSpinning: 0
   ballList: []
   ballInspectorParent: {fileID: 0}
+  bettingDictionary: {fileID: 0}
+  pocketListParent: {fileID: 2768688560530898383}
+  pocketList: []
 --- !u!1 &2514311244345974282
 GameObject:
   m_ObjectHideFlags: 0
