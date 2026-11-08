@@ -337,6 +337,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1866566637424768745, guid: c079356dbb0f86b42b9c43433b74442f, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 14.800049
+      objectReference: {fileID: 0}
+    - target: {fileID: 1866566637424768745, guid: c079356dbb0f86b42b9c43433b74442f, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -16.932007
+      objectReference: {fileID: 0}
     - target: {fileID: 2314569649702641317, guid: c079356dbb0f86b42b9c43433b74442f, type: 3}
       propertyPath: m_AnchoredPosition.x
       value: -289
@@ -1157,6 +1165,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Roulette Wheel (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 7692834021215983117, guid: 9afe3ea9fa8bd19429ab27c5084dc695, type: 3}
+      propertyPath: moneyHandler
+      value: 
+      objectReference: {fileID: 258039726}
     - target: {fileID: 7692834021215983117, guid: 9afe3ea9fa8bd19429ab27c5084dc695, type: 3}
       propertyPath: bettingDictionary
       value: 
