@@ -17,6 +17,8 @@ public class WheelController : MonoBehaviour
     [SerializeField] private float maxSpinSpeed;
     [SerializeField] private bool isSpinning;
 
+    [SerializeField] private bool canSpin = true;
+
     [Header("Ball Components")]
     [SerializeField] private List<GameObject> ballList;
     [SerializeField] private GameObject ballInspectorParent;
@@ -34,10 +36,10 @@ public class WheelController : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        canSpin = true;
         maxSpinSpeed = 5;
         AddBallsToList();
         AddPocketsToList();
-        StartTransformSpin();
         isSpinning = false;
     }
 
@@ -74,11 +76,12 @@ public class WheelController : MonoBehaviour
     public void StartTransformSpin()
     {
         // Only start it if its not currently spinning
-        if (!isSpinning)
+        if (!isSpinning&&canSpin)
         {
             ResetBalls();
             spinSpeed = maxSpinSpeed;
             isSpinning = true;
+            canSpin = false;
         }
     }
 
@@ -229,6 +232,7 @@ public class WheelController : MonoBehaviour
         // !!!!!!!!!!! ETHAN BIT HERE MONEY THINGS AND STUFF !!!!!!!!!!!!!
 
         isSpinning = false;
+        canSpin = true;
     }
 
 
