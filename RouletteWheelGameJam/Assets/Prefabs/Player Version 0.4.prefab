@@ -1,53 +1,5 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!1 &1037648794309824454
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 6345365711694312275}
-  - component: {fileID: 7124930390529145045}
-  m_Layer: 0
-  m_Name: DisabilityHandler
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &6345365711694312275
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1037648794309824454}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 3.75137, y: 1.82684, z: -3.7261398}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 7587237934836486461}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &7124930390529145045
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1037648794309824454}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d02038f4e4b1d5c44ad7bcc66c55408f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::disabilitys
-  leftEyeBlind: 0
-  lefteyePatch: {fileID: 2623779899540890468}
-  missingLeg: 0
-  playercontroller: {fileID: 2654585108308447139}
 --- !u!1 &1719352116009570637
 GameObject:
   m_ObjectHideFlags: 0
@@ -232,13 +184,12 @@ Transform:
   m_GameObject: {fileID: 5682956192435136335}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 1.27276, y: 1.4908, z: 7.33341}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalPosition: {x: 12.48, y: 0.51, z: -7.7506}
+  m_LocalScale: {x: 1.8574, y: 1.8574, z: 1.8574}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 3528152431148624667}
   - {fileID: 4065735899653068138}
-  - {fileID: 6345365711694312275}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!136 &5576599499911368910
@@ -418,6 +369,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::InteractorRayCast
   interactSource: {fileID: 4065735899653068138}
   interactRange: 5
+  lostTargetDelay: 0.15
 --- !u!114 &308593987978856553
 MonoBehaviour:
   m_ObjectHideFlags: 0

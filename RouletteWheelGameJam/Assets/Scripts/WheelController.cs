@@ -32,6 +32,7 @@ public class WheelController : MonoBehaviour
     [SerializeField] private List<Transform> pocketList;
     [Header("EthanBit")]
     [SerializeField] private MoneyHandler moneyHandler;
+    [SerializeField] GameObject SpinButton;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -46,6 +47,14 @@ public class WheelController : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if (canSpin)
+        {
+            SpinButton.SetActive(true);
+        }
+        if (!canSpin)
+        {
+            SpinButton.SetActive(false);
+        }
         if (isSpinning)
         {
             if (spinSpeed >= 0.001f)

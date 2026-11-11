@@ -2,6 +2,7 @@ using UnityEngine;
 using TMPro;
 using UnityEngine.UI;
 using Unity.VisualScripting;
+using UnityEngine.SceneManagement;
 
 
 public class MoneyHandler : MonoBehaviour
@@ -14,6 +15,8 @@ public class MoneyHandler : MonoBehaviour
     [SerializeField] int SpinsTillQuota;
     [SerializeField] GameObject DangerChoices;
     [SerializeField] playerController playerController;
+    [SerializeField] GameObject exitSpinButton;
+    int Willdie;
 
 
 
@@ -26,28 +29,37 @@ public class MoneyHandler : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if(Willdie >= 4)
+        {
+            SceneManager.LoadScene("Dead");
+            return;
+
+        }
 
         QuotaUI.SetText ("Tab: $ " + quotaAmmount.ToString());
         MoneyCounter.SetText ( "$ " + Money.ToString());
-        if(currentSpins>= SpinsTillQuota)
+        if (currentSpins >= SpinsTillQuota)
         {
-            if(Money>= quotaAmmount)
+            currentSpins -= SpinsTillQuota;
+
+            if (Money >= quotaAmmount)
             {
-                currentSpins -= SpinsTillQuota;
                 Money -= quotaAmmount;
                 quotaAmmount *= 2;
             }
-            if (Money < quotaAmmount) 
-            { 
-                currentSpins -= SpinsTillQuota;
-                DangerChoices.SetActive (true);
+            else
+            {
+                Willdie++;
+
+                exitSpinButton.SetActive(false);
+                DangerChoices.SetActive(true);
+
                 Time.timeScale = 0;
                 Cursor.lockState = CursorLockMode.None;
                 Cursor.visible = true;
-                playerController.enabled = false;
             }
         }
-        
+
     }
     public void TakeCost(int Cost)
     {
@@ -59,9 +71,11 @@ public class MoneyHandler : MonoBehaviour
     }
     public void Unpause()
     {
-        playerController.enabled = true;
+       
         Time.timeScale = 1;
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
     }
+   
+
 }
