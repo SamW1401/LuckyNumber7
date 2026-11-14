@@ -174,6 +174,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DrinkController
   isBought: 0
+  price: 5
+  ThisWillHappenOnDrink:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!114 &7950948891091733856
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -190,6 +194,18 @@ MonoBehaviour:
   ThisWillHappenOnInteract:
     m_PersistentCalls:
       m_Calls:
+      - m_Target: {fileID: 8266760577759785459}
+        m_TargetAssemblyTypeName: DrinkController, Assembly-CSharp
+        m_MethodName: BuyDrink
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
       - m_Target: {fileID: 8266760577759785459}
         m_TargetAssemblyTypeName: DrinkController, Assembly-CSharp
         m_MethodName: BuyDrink

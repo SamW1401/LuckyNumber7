@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Events;
 public class DrinkController : MonoBehaviour
 {
     public bool isBought = false;
@@ -8,6 +9,7 @@ public class DrinkController : MonoBehaviour
     InteractableObj interactable;
     MoneyHandler money;
     AudioManager audioManager;
+    [SerializeField] UnityEvent ThisWillHappenOnDrink;
 
     private void Awake()
     {
@@ -26,6 +28,7 @@ public class DrinkController : MonoBehaviour
         }
         else if (isBought == true)
         {
+            ThisWillHappenOnDrink.Invoke();
             Destroy(gameObject);
             interactable.Cannotuse();
             audioManager.PlaySFX(audioManager.drink);

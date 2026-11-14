@@ -33,6 +33,7 @@ public class WheelController : MonoBehaviour
     [Header("EthanBit")]
     [SerializeField] private MoneyHandler moneyHandler;
     [SerializeField] GameObject SpinButton;
+    [SerializeField] GameObject Ballprefab;
 
     AudioManager audioManager;
 
@@ -258,6 +259,11 @@ public class WheelController : MonoBehaviour
             // Put em all back in the centre
             ball.transform.localPosition = new Vector3(0,0,0);
         }
+    }
+    public void makenewball()
+    {
+        Instantiate(Ballprefab,ballInspectorParent.transform); 
+       
     }
 
     IEnumerator WaitSec(int timeWait)
