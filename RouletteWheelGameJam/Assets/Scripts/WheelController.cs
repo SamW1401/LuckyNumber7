@@ -163,7 +163,7 @@ public class WheelController : MonoBehaviour
                                 totalPayout += (bet.Value * betPayoutModifier);
                             }
                         }
-                        if (bet.Key == "2nd 12")
+                        if (bet.Key == "3rd 12")
                         {
                             if (intBallPocketNumber > 24 && intBallPocketNumber <= 36)
                             {
@@ -244,6 +244,7 @@ public class WheelController : MonoBehaviour
         moneyHandler.GiveMoney(totalPayout);
         // !!!!!!!!!!! ETHAN BIT HERE MONEY THINGS AND STUFF !!!!!!!!!!!!!
 
+        bettingDictionary.clearBets();
         isSpinning = false;
         canSpin = true;
     }
