@@ -21,7 +21,7 @@ public class InteractableObj : MonoBehaviour, IInteractable
         if (!activeInteract)
         {
             activeInteract = true;
-            CurrentButton = Instantiate(interactButton, this.transform);
+            CurrentButton = Instantiate(interactButton, this.transform.position, Quaternion.identity);
         }
 
     }

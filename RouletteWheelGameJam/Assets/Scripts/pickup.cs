@@ -5,6 +5,8 @@ using UnityEngine.InputSystem;
 public class pickup : MonoBehaviour
 {
     bool holding = false;
+    bool canBeHeld = false;
+    bool hasBeenThrown = false;
 
     [SerializeField] float throwForce = 600f;
     [SerializeField] float maxDistanceToGrab = 3f;
@@ -21,6 +23,9 @@ public class pickup : MonoBehaviour
     [SerializeField] Camera playerCamera;
     [SerializeField] float rayDistance = 3f;
 
+    InteractableObj interactable;
+    AudioManager audioManager;
+
     void Start()
     {
         rb = GetComponent<Rigidbody>();
@@ -28,6 +33,9 @@ public class pickup : MonoBehaviour
 
         Grab = InputSystem.actions.FindAction("Pickup");
         Throw = InputSystem.actions.FindAction("Throw");
+
+        interactable = GetComponent<InteractableObj>();
+        audioManager = FindAnyObjectByType<AudioManager>();
 
         if (playerCamera == null)
             playerCamera = Camera.main;
@@ -45,6 +53,15 @@ public class pickup : MonoBehaviour
             {
                 if (hit.transform == transform)
                 {
+                    if (gameObject.CompareTag("Drink"))
+                    {
+                        DrinkController drinkStatus = GetComponent<DrinkController>();
+                        if (drinkStatus == null || !drinkStatus.isBought)
+                        {
+                            return;
+                        }
+                    }
+
                     distance = Vector3.Distance(
                         transform.position,
                         tempParent.transform.position);
@@ -54,6 +71,7 @@ public class pickup : MonoBehaviour
                         holding = true;
                         rb.useGravity = false;
                         rb.detectCollisions = true;
+                        interactable.Cannotuse();
 
                         transform.SetParent(tempParent.transform);
                     }
@@ -86,11 +104,14 @@ public class pickup : MonoBehaviour
         rb.linearVelocity = Vector3.zero;
         rb.angularVelocity = Vector3.zero;
 
-        if (Throw.IsPressed())
+        if (Throw.WasPressedThisFrame())
         {
+            hasBeenThrown = true;
+
             transform.SetParent(null);
             rb.useGravity = true;
             rb.AddForce(tempParent.transform.forward * throwForce);
+
             drop();
         }
 
@@ -109,8 +130,19 @@ public class pickup : MonoBehaviour
             objPos = transform.position;
             transform.position = objPos;
 
+            interactable.Canuse();
+
             transform.SetParent(null);
             rb.useGravity = true;
+        }
+    }
+
+    private void OnCollisionEnter(Collision collision)
+    {
+        if (hasBeenThrown)
+        {
+            audioManager.PlaySFX(audioManager.glassBreak);
+            Destroy(gameObject);
         }
     }
 }
