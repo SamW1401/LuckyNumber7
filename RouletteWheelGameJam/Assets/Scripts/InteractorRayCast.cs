@@ -28,7 +28,7 @@ public class InteractorRayCast : MonoBehaviour
     void Update()
     {
 
-        if (interactButton.IsPressed())
+        if (interactButton.WasPressedThisFrame())
         {
             Ray r = new Ray(interactSource.position, interactSource.forward);
 

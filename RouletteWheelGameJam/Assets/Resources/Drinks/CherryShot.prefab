@@ -103,9 +103,12 @@ GameObject:
   - component: {fileID: 6219675435483443116}
   - component: {fileID: 1239093920799129180}
   - component: {fileID: 8313097343261378549}
+  - component: {fileID: 5866585039864057493}
+  - component: {fileID: 4206510859379085027}
+  - component: {fileID: 7968069636699254079}
   m_Layer: 0
   m_Name: CherryShot
-  m_TagString: ActiveDrink
+  m_TagString: Drink
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -118,14 +121,14 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6474876781918571800}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.7071069, y: -0, z: 0, w: 0.7071067}
+  m_LocalRotation: {x: -0.7071068, y: 0, z: 0, w: 0.7071068}
   m_LocalPosition: {x: 0.80289, y: 1.3705, z: 4.435}
   m_LocalScale: {x: 19.97946, y: 19.97946, z: 19.97946}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 910528634485182390}
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: -90, y: 0, z: 0}
 --- !u!33 &3303750171549698408
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -231,3 +234,60 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!114 &5866585039864057493
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6474876781918571800}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e652c540a0e41548a422310c2a98efb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::pickup
+  throwForce: 600
+  maxDistanceToGrab: 4
+  playerCamera: {fileID: 0}
+  rayDistance: 4
+--- !u!114 &4206510859379085027
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6474876781918571800}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f34e03cc04a3e8f4ead688f0db9c92ce, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InteractableObj
+  interactButton: {fileID: 6620953873191165267, guid: 414a04e6069ca8444a3844e97e790e2c, type: 3}
+  ThisWillHappenOnInteract:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 7968069636699254079}
+        m_TargetAssemblyTypeName: DrinkController, Assembly-CSharp
+        m_MethodName: BuyDrink
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+--- !u!114 &7968069636699254079
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6474876781918571800}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d8ffda0cb50efde4dba4e87301786eea, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DrinkController
+  isBought: 0

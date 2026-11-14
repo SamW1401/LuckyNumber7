@@ -34,14 +34,17 @@ public class WheelController : MonoBehaviour
     [SerializeField] private MoneyHandler moneyHandler;
     [SerializeField] GameObject SpinButton;
 
+    AudioManager audioManager;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         canSpin = true;
-        maxSpinSpeed = 5;
         AddBallsToList();
         AddPocketsToList();
         isSpinning = false;
+
+        audioManager = FindAnyObjectByType<AudioManager>();
     }
 
     // Update is called once per frame
@@ -91,6 +94,7 @@ public class WheelController : MonoBehaviour
             spinSpeed = maxSpinSpeed;
             isSpinning = true;
             canSpin = false;
+            audioManager.PlaySFX(audioManager.spin);
         }
     }
 
